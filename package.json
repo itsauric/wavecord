@@ -1,7 +1,7 @@
 {
 	"name": "wavecord",
-	"version": "1.1.0",
-	"description": "A modern Discord.js radio client - search 500k+ stations from Radio Browser and stream them into voice channels",
+	"version": "1.2.0",
+	"description": "A Discord.js radio client with Radio Browser mirror failover, in-band ICY metadata, stream reconnection, and direct URL playback",
 	"type": "module",
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.js",
@@ -19,21 +19,30 @@
 		}
 	},
 	"files": [
-		"dist"
+		"dist",
+		"LICENSE",
+		"README.md",
+		"CHANGELOG.md"
 	],
 	"scripts": {
 		"build": "tsup",
 		"dev": "tsup --watch",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit",
+		"test": "tsc -p tsconfig.test.json && node tests/run.mjs",
+		"prepublishOnly": "npm run typecheck && npm test && npm run build"
 	},
 	"keywords": [
 		"discord",
 		"radio",
 		"discord.js",
 		"voice",
-		"music",
 		"stream",
-		"radio-browser"
+		"radio-browser",
+		"icecast",
+		"shoutcast",
+		"icy",
+		"hls",
+		"typescript"
 	],
 	"author": "itsauric",
 	"license": "MIT",
@@ -41,8 +50,7 @@
 		"node": ">=18.0.0"
 	},
 	"dependencies": {
-		"prism-media": "^1.3.5",
-		"radio-browser-api": "^6.0.3"
+		"prism-media": "^1.3.5"
 	},
 	"peerDependencies": {
 		"@discordjs/voice": ">=0.17.0",

@@ -14,5 +14,6 @@
 
 - [ ] Code compiles without errors (`npm run build`)
 - [ ] Type checking passes (`npm run typecheck`)
+- [ ] Tests pass (`npm test`)
 - [ ] Changes have been tested locally
 - [ ] No new warnings or lint errors
